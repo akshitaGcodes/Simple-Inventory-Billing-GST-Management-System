@@ -1,21 +1,18 @@
-# SDFproject_GST
+# Simple Inventory, Billing & GST Management System
 
-# Simple Inventory , Billing & GST Management System
-
-This project is a student-level GST Management System for a stationary shop built to master advanced C and console interface mechanics. New features, UI optimizations, and stability patches are being pushed regularly.
-
+A console-based inventory and billing system for a stationery shop, written in C as a first-semester project.
 A lightweight, terminal-based inventory management and billing application written in C. The system features a multi-role interface designed to handle real-time stock tracking, item modifications, and automated billing workflows.
 
----
+## Features
 
-## 👥 User Roles & Interfaces
+| Role | What it can do |
+|---|---|
+| Shopkeeper | View, search, add and delete items, update stock, bill, return items, low-stock alerts, top sellers, monthly GST report |
+| Cashier | View and search items, bill, low-stock alerts |
+| Loader | View, search and add items, update stock, low-stock alerts |
+| Customer (self-checkout) | Search items, bill, return items |
 
-The application provides tailored menus and access levels for three distinct user roles:
-1. **Shopkeeper:** Full control over the inventory setup and stock management.
-2. **Cashier:** Optimized interface for searching items and checking out customers.
-3. **Loader:** Focused view for monitoring stock levels and updating quantities.
-
----
+The shop starts with 40 stationery items. Each finalised bill is saved to a text file and added to a GST log, which the monthly report reads.
 
 ## 🛠️ Key Features
 
@@ -30,15 +27,82 @@ The program currently supports the following core operations:
 
 > **Note:** The system is initially configured with pre-loaded stationery items, but the underlying structure is entirely dynamic and allows the inventory data to be modified at any time.
 
+## Getting Started
 
----
-## 🚀 Future Roadmap
+You need GCC. The project is written with Windows file paths in mind.
 
-Planned enhancements for upcoming versions include:
-* **External File I/O:** Integrating spreadsheet parsing (like `.csv` flat-files) to dynamically load/save inventory details on application startup.
-* **Persistent Sales History:** Implementing local log databases to securely save transaction and invoice histories.
-* **Universal Scaling:** Adapting the core architecture to support any retail, art, or small business archetype.
-* **Real-Time Synchronization:** Enabling instant inventory updates across concurrent terminal sessions.
+```bash
+gcc src/main.c -o billing.exe
+.\billing.exe
+```
+
+Run it from the repository root, where the `Bills/` and `Reports/` folders are.
+
+### Demo logins
+
+| Username | Password |
+|---|---|
+| Shopkeeper | SK@123 |
+| Cashier | C@123 |
+| Loader | L@123 |
+| Customer | 123 |
+
+These are hardcoded for demonstration only.
+
+## Sample Invoice
+
+```text
+                           **GST INVOICE**
+-----------------------------------------------------------------------
+Company Name: ABC Stationery Store
+State: Delhi
+State Code : 07
+=======================================================================
+S No. Item Name            Quantity   Price(pp)  Amount     GST Rate
+-----------------------------------------------------------------------
+1     Pen Black            10         5          50.00      18      %
+-----------------------------------------------------------------------
+Total Amount Before Tax: 50.00
+Add IGST:                 9.00
+TOTAL AMOUNT:            59.00
+```
+
+*Shortened for readability.*
+
+## Project Structure
+
+```text
+├── src/main.c            # Source code
+├── docs/gst_report.pdf   # Project report
+├── Bills/                # Saved invoices
+├── Reports/              # GST log and monthly reports
+├── LICENSE
+└── README.md
+```
+
+## Known Limitations
+
+- Inventory changes and top-seller data are lost when the program closes.
+- Returns do not currently find items from a generated bill.
+- Cancelling a bill does not restore the deducted stock.
+- GST rates and the invoice number are hardcoded.
+
+## Future Goals
+
+- Fix the billing, return and delete bugs
+- Save inventory and sales history to CSV files
+- Apply CGST/SGST or IGST based on the customer's state
+- Number invoices sequentially and record customer names
+- Split the code into modules
 
 History being saved , updation in irl time.
+
+
+## Contributors
+
+Built by **Akshita Gupta** and **Deepanshi Goswami**, with equal contribution (50% each).
+
+## License
+
+Released under the [MIT License](LICENSE).
 
